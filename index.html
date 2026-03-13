@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Bharathnaik K Patil — MCA student portfolio. React, Flask, MySQL, MongoDB, Cloud fundamentals." />
+  <meta name="keywords" content="Bharathnaik K Patil, MCA, Web Developer, Full Stack Developer, React, Flask, Django, Node.js, MySQL, MongoDB, AWS, Azure, REST API, JWT, Portfolio, Resume" />
+  <meta name="robots" content="index,follow" />
+  <title>Bharathnaik K Patil | Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.085);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --line:rgba(255,255,255,.14);
+      --brand:#7c3aed;
+      --brand2:#22c55e;
+      --shadow:0 16px 40px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:14px;
+      --max:1100px;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+      --sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(124,58,237,.35), transparent 55%),
+        radial-gradient(900px 600px at 80% 20%, rgba(34,197,94,.20), transparent 55%),
+        radial-gradient(900px 700px at 60% 95%, rgba(59,130,246,.20), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max);margin:0 auto;padding:28px 18px 70px}
+
+    /* Top nav */
+    .top{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(10px);
+      background:rgba(11,16,32,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .top-inner{
+      max-width:var(--max);margin:0 auto;
+      padding:14px 18px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:linear-gradient(135deg,var(--brand),var(--brand2));
+      box-shadow:0 0 0 6px rgba(124,58,237,.12);
+    }
+    .nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:14px;color:var(--muted)}
+    .nav a{padding:8px 10px;border-radius:999px;border:1px solid transparent}
+    .nav a:hover{border-color:var(--line);background:rgba(255,255,255,.04);text-decoration:none}
+
+    /* Cards & headings */
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    section{margin-top:18px}
+    .section-card{padding:18px}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 10px}
+    h1{margin:0 0 8px;font-size:clamp(28px,3.3vw,44px);line-height:1.1;letter-spacing:.2px}
+    h2{margin:0;font-size:18px;letter-spacing:.2px}
+    .hint{color:var(--muted);font-size:13px}
+    .subtitle{margin:0 0 16px;color:var(--muted);max-width:72ch}
+    .kicker{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid var(--line);
+      padding:6px 10px;border-radius:999px;
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+    }
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:10px 14px;border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:600;font-size:14px;
+    }
+    .btn:hover{background:rgba(255,255,255,.06);text-decoration:none}
+    .btn.primary{
+      border-color:rgba(124,58,237,.55);
+      background:linear-gradient(135deg,rgba(124,58,237,.22),rgba(34,197,94,.12));
+    }
+
+    .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+    @media (max-width:900px){.two-col{grid-template-columns:1fr}}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}}
+    .info{
+      padding:14px;border-radius:var(--radius2);
+      background:var(--card2);
+      border:1px solid var(--line);
+      min-height:86px;
+    }
+    .info .label{font-size:12px;color:var(--muted);margin-bottom:6px}
+    .info .value{font-size:14px;font-weight:600;word-break:break-word}
+
+    .item{
+      padding:14px;border-radius:var(--radius2);
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--line);
+    }
+    .item + .item{margin-top:10px}
+    .item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+    .role{font-weight:700;margin:0;font-size:15px}
+    .meta{color:var(--muted);font-size:13px;white-space:nowrap}
+    .desc{margin:8px 0 0;color:var(--muted);font-size:14px}
+    ul.clean{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+    ul.clean li{margin:6px 0}
+    .tags{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{
+      font-size:13px;padding:6px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+      color:var(--muted);font-size:13px;
+      display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    }
+
+    /* Print-friendly */
+    @media print{
+      body{background:#fff;color:#111}
+      .top{position:static;background:#fff;border-bottom:1px solid #ddd}
+      .card{box-shadow:none;background:#fff;border:1px solid #ddd}
+      .info,.item{background:#fff;border:1px solid #ddd}
+      .tag,.btn{border:1px solid #ccc;background:#fff;color:#111}
+      a{text-decoration:none}
+    }
+  </style>
+
+  <!-- ATS / SEO structured data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Bharathnaik K Patil",
+    "address":{"@type":"PostalAddress","addressLocality":"Hubballi","addressRegion":"Karnataka","addressCountry":"IN"},
+    "email":"mailto:bharathnaik.cbs@gmail.com",
+    "telephone":"+91-9880301482",
+    "url":"https://www.linkedin.com/in/bharathnaik-patil-7419551a1",
+    "sameAs":["https://github.com/Bharathnaik-CBS"],
+    "jobTitle":"MCA Student | Web Developer",
+    "knowsAbout":[
+      "React","HTML5","CSS3","Bootstrap","Tailwind CSS",
+      "Flask","Django","Node.js","REST APIs","JWT Authentication",
+      "MySQL","MongoDB","AWS EC2","AWS S3","Azure","Google Cloud fundamentals",
+      "GitHub","Postman"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="top" role="banner">
+    <div class="top-inner">
+      <div class="brand" aria-label="Site brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Bharathnaik K Patil</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top" role="main">
+    <!-- HERO -->
+    <section class="card section-card" aria-label="Introduction">
+      <div class="kicker">
+        <span class="pill">MCA • Hubballi, Karnataka</span>
+        <span class="pill">Web Development • Data Mining</span>
+        <span class="pill">Open to Internship / Fresher Roles</span>
+      </div>
+
+      <h1>Building practical, data-driven web apps.</h1>
+      <p class="subtitle">
+        I’m an MCA student with hands-on experience in <strong>React</strong> + <strong>Flask</strong> projects,
+        database-backed applications, and hackathon development. I focus on clean UI, reliable backend flows,
+        and measurable outcomes.
+      </p>
+
+      <div class="cta" aria-label="Call to action">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/Bharathnaik-CBS" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/bharathnaik-patil-7419551a1" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn" href="mailto:bharathnaik.cbs@gmail.com">Email</a>
+      </div>
+
+      <div class="two-col" style="margin-top:14px">
+        <div class="item" style="margin-top:0">
+          <p class="role">Objective</p>
+          <p class="desc">
+            Apply my technical knowledge to contribute to meaningful web development in a dynamic team environment.
+          </p>
+        </div>
+
+        <aside class="item" style="margin-top:0">
+          <p class="role">Quick Info</p>
+          <div class="grid" style="margin-top:10px">
+            <div class="info">
+              <div class="label">Email</div>
+              <div class="value"><a href="mailto:bharathnaik.cbs@gmail.com">bharathnaik.cbs@gmail.com</a></div>
+            </div>
+            <div class="info">
+              <div class="label">Phone</div>
+              <div class="value"><a href="tel:+919880301482">+91 98803 01482</a></div>
+            </div>
+            <div class="info">
+              <div class="label">GitHub</div>
+              <div class="value"><a href="https://github.com/Bharathnaik-CBS" target="_blank" rel="noreferrer">github.com/Bharathnaik-CBS</a></div>
+            </div>
+            <div class="info">
+              <div class="label">Location</div>
+              <div class="value">Hubballi, Karnataka</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="card section-card" aria-label="Projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <div class="hint">Clear, ATS-friendly impact bullets</div>
+      </div>
+
+      <article class="item" style="margin-top:0">
+        <div class="item-top">
+          <p class="role">Employee Performance Tracker — Web Application</p>
+          <div class="meta">Flask • Chart.js • Relational DB</div>
+        </div>
+        <p class="desc">A data-driven performance tracking system to analyze and visualize productivity metrics.</p>
+        <ul class="clean">
+          <li>Interactive dashboards for trend analysis and insights.</li>
+          <li>Filtering by employee, date, and platform for targeted reporting.</li>
+          <li>Database-backed storage and retrieval for reliable analytics.</li>
+        </ul>
+        <div class="cta" style="margin-top:10px">
+          <a class="btn primary" href="https://github.com/Bharathnaik-CBS/MCA-Project" target="_blank" rel="noreferrer">View Repository</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <p class="role">MARS — MediStock And Reminder System (Hackfusion Hackathon 2025)</p>
+          <div class="meta">Flask • MySQL • SMTP • Bootstrap • JavaScript</div>
+        </div>
+        <p class="desc">Web-based pharmacy inventory + medicine reminder system built during a hackathon.</p>
+        <ul class="clean">
+          <li>Inventory tracking and customer record management.</li>
+          <li>Automated refill reminders via SMTP email notifications.</li>
+          <li>Responsive UI optimized for quick operations.</li>
+        </ul>
+        <div class="cta" style="margin-top:10px">
+          <a class="btn" href="#" onclick="return false;" aria-disabled="true" title="Link to be added">Repository link (to be added)</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <p class="role">Cyclopes — E-commerce Website (Bicycle Sales)</p>
+          <div class="meta">React • Bootstrap • JavaScript • MySQL</div>
+        </div>
+        <p class="desc">Responsive e-commerce web app for bicycle sales with end-to-end shopping flow.</p>
+        <ul class="clean">
+          <li>Product browsing and category filtering for quick discovery.</li>
+          <li>Order management flow supporting the purchase lifecycle.</li>
+          <li>Customer support module to improve user assistance.</li>
+        </ul>
+        <div class="cta" style="margin-top:10px">
+          <a class="btn" href="#" onclick="return false;" aria-disabled="true" title="Link to be added">Repository link (to be added)</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="card section-card" aria-label="Skills">
+      <div class="section-head">
+        <h2>Technical Skills</h2>
+        <div class="hint">Keyword-rich for ATS scans</div>
+      </div>
+
+      <div class="item" style="margin-top:0">
+        <p class="role">Programming</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <p class="role">Frontend</p>
+        <div class="tags">
+          <span class="tag">React</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+          <span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <p class="role">Backend</p>
+        <div class="tags">
+          <span class="tag">Flask</span><span class="tag">Django</span><span class="tag">Node.js</span>
+          <span class="tag">REST APIs</span><span class="tag">JWT Authentication</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <p class="role">Database</p>
+        <div class="tags">
+          <span class="tag">MySQL</span><span class="tag">MongoDB</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <p class="role">Cloud & Tools</p>
+        <div class="tags">
+          <span class="tag">AWS (EC2)</span><span class="tag">AWS (S3)</span>
+          <span class="tag">Azure</span><span class="tag">Google Cloud (Fundamentals)</span>
+          <span class="tag">GitHub</span><span class="tag">Postman</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="card section-card" aria-label="Resume">
+      <div class="section-head">
+        <h2>Resume</h2>
+        <div class="hint">Education • Experience • Certifications</div>
+      </div>
+
+      <div class="two-col" style="margin-top:10px">
+        <div>
+          <article class="item" style="margin-top:0">
+            <div class="item-top">
+              <p class="role">Education</p>
+              <div class="meta">Most recent first</div>
+            </div>
+            <ul class="clean">
+              <li><strong>MCA</strong> — Chetan Business School, Hubballi (2024 — Pursuing)</li>
+              <li><strong>BCA</strong> — Global Innovative College (2021 — 2024) • CGPA: 8.29</li>
+              <li><strong>Senior Secondary</strong> — Chetan PU Science College (2016 — 2018) • 63%</li>
+              <li><strong>Secondary</strong> — St Anthony’s Public School (2016) • CGPA: 7.4</li>
+            </ul>
+          </article>
+
+          <article class="item">
+            <div class="item-top">
+              <p class="role">Work Experience</p>
+              <div class="meta">Operations & Leadership</div>
+            </div>
+            <p class="desc"><strong>Lab Supervisor</strong> — TCS-ion Digital, IBMR</p>
+            <ul class="clean">
+              <li>Managed invigilator team and ensured smooth exam operations.</li>
+              <li>Handled registration, seating, and candidate flow management.</li>
+              <li>Resolved issues during exams while maintaining protocol compliance.</li>
+              <li>Supported candidates/staff and maintained secure exam environment.</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside>
+          <article class="item" style="margin-top:0">
+            <div class="item-top">
+              <p class="role">Certifications</p>
+              <div class="meta">2025</div>
+            </div>
+            <ul class="clean">
+              <li>Full-Stack Web Development — Metvy</li>
+              <li>AI-ML Certification — Metvy</li>
+              <li>NodeJS — Simplilearn (Feb 2025)</li>
+            </ul>
+          </article>
+
+          <article class="item">
+            <div class="item-top">
+              <p class="role">Activities</p>
+              <div class="meta">Hackathons & Events</div>
+            </div>
+            <ul class="clean">
+              <li>UI MasterLine — Nov 2025</li>
+              <li>Hackfusion — Aug 2025</li>
+              <li>Tech-Connect 1: Cyber Security — 18 Jan 2025</li>
+              <li>Tech-Connect 2: Quantum Computers — 24 Jan 2025</li>
+              <li>Che-Tech Hackathon — 13 May 2025</li>
+              <li>Tech-Connect 3: Code to Execution — 15 Nov 2025</li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+
+      <article class="item" style="margin-top:10px">
+        <p class="role">Hobbies & Interests</p>
+        <div class="tags">
+          <span class="tag">Sports: Kho-Kho</span>
+          <span class="tag">Cricket</span>
+          <span class="tag">Travelling</span>
+          <span class="tag">Photography</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card section-card" aria-label="Contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <div class="hint">Best ways to reach me</div>
+      </div>
+
+      <div class="two-col" style="margin-top:10px">
+        <div class="item" style="margin-top:0">
+          <p class="role">Direct</p>
+          <ul class="clean">
+            <li>Email: <a href="mailto:bharathnaik.cbs@gmail.com">bharathnaik.cbs@gmail.com</a></li>
+            <li>Phone: <a href="tel:+919880301482">+91 98803 01482</a></li>
+            <li>GitHub: <a href="https://github.com/Bharathnaik-CBS" target="_blank" rel="noreferrer">github.com/Bharathnaik-CBS</a></li>
+            <li>LinkedIn: <a href="https://www.linkedin.com/in/bharathnaik-patil-7419551a1" target="_blank" rel="noreferrer">linkedin.com/in/bharathnaik-patil-7419551a1</a></li>
+            <li>Location: Hubballi, Karnataka</li>
+          </ul>
+        </div>
+
+        <aside class="item" style="margin-top:0">
+          <p class="role">Message (optional)</p>
+          <p class="desc">This form is UI-only. Connect to Formspree / Netlify Forms if you want real submissions.</p>
+          <form>
+            <label for="name" style="display:block;font-size:13px;color:var(--muted);margin:10px 0 6px">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name"
+              style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);" />
+
+            <label for="email" style="display:block;font-size:13px;color:var(--muted);margin:10px 0 6px">Email</label>
+            <input id="email" name="email" type="email" placeholder="Your email"
+              style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);" />
+
+            <label for="message" style="display:block;font-size:13px;color:var(--muted);margin:10px 0 6px">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message..."
+              style="width:100%;min-height:120px;resize:vertical;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);"></textarea>
+
+            <div class="cta" style="margin-top:10px">
+              <button class="btn primary" type="button"
+                onclick="alert('To receive messages, connect this form to Formspree / Netlify Forms.')">Send</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Bharathnaik K Patil • Built for recruiters + ATS</div>
+      <div><a href="#top">Back to top</a></div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
